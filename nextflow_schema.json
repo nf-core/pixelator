@@ -560,7 +560,7 @@
                     "type": "string",
                     "fa_icon": "far fa-check-circle",
                     "description": "Base URL or local path to location of pipeline test dataset files.",
-                    "default": "https://raw.githubusercontent.com/nf-core/test-datasets/01e25e321a58712db5d7ecc3c78c80396b22ac04/",
+                    "default": "https://raw.githubusercontent.com/nf-core/test-datasets/e42794853c32cc12a6b070f674eb47f19e1fe5bb/",
                     "hidden": true
                 },
                 "modules_testdata_base_path": {
