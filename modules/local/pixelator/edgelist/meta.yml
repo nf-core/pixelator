@@ -17,7 +17,7 @@ input:
         type: map
         description: |
           Groovy Map containing sample information
-          e.g. [ id:'sample1', design:'pna-2', row:1, single_end:true, single_end_reverse:false, min_avg_quality:20 ].
+          e.g. [ id:'sample1', design:'proxiome-v2', row:1, single_end:true, single_end_reverse:false, min_avg_quality:20 ].
           `design` is passed as `--design`.
           `row` is the first samplesheet row listing the FASTQ input. Together with
           `id` it is used to name the FASTQs (and thus the outputs) uniquely.
