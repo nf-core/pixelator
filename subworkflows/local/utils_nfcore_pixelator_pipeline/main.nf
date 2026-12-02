@@ -443,9 +443,26 @@ def get_data_basedir(URI samplesheet, String input_basedir) {
 }
 
 //
+// What each sequencing technology implies for edgelist. Adding a technology only needs a new entry.
+//
+def sequencing_profiles() {
+    return [
+        sbs: [reverse_read: false, min_avg_quality: 20, paired_end_ok: true],
+        sbx: [reverse_read: true, min_avg_quality: 5, paired_end_ok: false],
+    ]
+}
+
+//
+// The first candidate that is set: not null, '' or []. Unlike the Elvis operator it keeps false and 0.
+//
+def first_set(List candidates) {
+    return candidates.find { candidate -> candidate != null && candidate != '' && candidate != [] }
+}
+
+//
 // Resolve relative paths and check that all files exist.
 // Also resolve the design and how edgelist reads the FASTQ files. A value in the samplesheet row
-// wins over the global parameter, which wins over the sequencing technology default.
+// wins over the global parameter, which wins over the sequencing technology profile.
 // The edgelist module only sees how to read the FASTQ files (see edgelist_read_settings),
 // not which technology made them.
 //
@@ -457,27 +474,23 @@ def validate_input_samplesheet(URI samplesheetUrl, items, int row, Map defaults)
     // nf-schema yields an empty list for a missing fastq_2, so check the value, not the size
     def paired_end = fq.size() == 2 && fq[1]
 
-    // Missing columns and empty cells arrive as null, [] or '', which Groovy treats as false
-    def design = meta.design ?: defaults.design
+    // Missing columns and empty cells arrive as null, [] or ''
+    def design = first_set([meta.design, defaults.design])
 
-    def sequencing_technology = meta.sequencing_technology ?: defaults.sequencing_technology
-    if (sequencing_technology == 'sbx' && paired_end) {
-        error("ERROR: Please check input samplesheet -> sample '${meta.id}' has a fastq_2, but sequencing technology sbx takes only fastq_1.")
+    def sequencing_technology = first_set([meta.sequencing_technology, defaults.sequencing_technology])
+    def profile = sequencing_profiles()[sequencing_technology]
+    if (paired_end && !profile.paired_end_ok) {
+        error("ERROR: Please check input samplesheet -> sample '${meta.id}' has a fastq_2, but sequencing technology ${sequencing_technology} takes only fastq_1.")
     }
     if (meta.reverse_read && paired_end) {
         error("ERROR: Please check input samplesheet -> sample '${meta.id}' has a fastq_2, but reverse_read only applies to single-end samples.")
     }
-    // SBX gives a single reverse read; single-end SBS gives a forward read unless overridden.
     // The global --reverse_read only applies to single-end rows.
-    def reverse = paired_end ? false
-        : meta.reverse_read ? meta.reverse_read == 'yes'
-        : defaults.reverse_read != null ? defaults.reverse_read
-        : sequencing_technology == 'sbx'
+    def row_reverse = meta.reverse_read ? meta.reverse_read == 'yes' : null
+    def reverse = paired_end ? false : first_set([row_reverse, defaults.reverse_read, profile.reverse_read])
     // An empty cell in this integer column is not a number, and 0 is a valid threshold
     def row_quality = meta.min_avg_quality instanceof Number ? meta.min_avg_quality : null
-    def min_avg_quality = row_quality != null ? row_quality
-        : defaults.min_avg_quality != null ? defaults.min_avg_quality
-        : sequencing_technology == 'sbx' ? 5 : 20
+    def min_avg_quality = first_set([row_quality, defaults.min_avg_quality, profile.min_avg_quality])
 
     meta = meta.findAll { key, _value -> !(key in ['sequencing_technology', 'reverse_read']) } + [
         design: design,
