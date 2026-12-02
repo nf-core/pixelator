@@ -34,9 +34,8 @@ workflow PIPELINE_INITIALISATION {
     input             //  string: Path to input samplesheet
     input_basedir     //  string: Path to the base directory for relative paths resolving
     technology        //  string: --technology, checked against the samplesheet
-    sample_defaults   //     map: the values for samplesheet rows that leave them empty: design,
-                      //          sequencing_technology, reverse_read and min_avg_quality
-                      //          (reverse_read and min_avg_quality: null to follow the sequencing technology)
+    sample_defaults   //     map: defaults for samplesheet columns left empty: design, sequencing_technology,
+                      //          reverse_read, min_avg_quality
     help              // boolean: Display help message and exit
     help_full         // boolean: Show the full help message
     show_hidden       // boolean: Show hidden parameters in the help message
