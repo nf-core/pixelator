@@ -39,7 +39,9 @@ nextflow_function {
                 { assert result.lanes.every { lane -> lane[0].id == 'pool1' && lane[0].pool == 'pool1' && lane[0].parts == 2 } },
                 // Sample-level fields are dropped from the pool meta
                 { assert result.lanes.every { lane -> !lane[0].containsKey('hash_index') && !lane[0].containsKey('condition') } },
-                { assert result.unit_panel_files == [['pool1', []]] },
+                { assert result.units.collect { unit -> [unit[0], unit[2]] } == [['pool1', []]] },
+                // The unit meta has no lane-specific keys
+                { assert result.units.every { unit -> !unit[1].containsKey('parts') && !unit[1].containsKey('row') && !unit[1].containsKey('single_end') && !unit[1].containsKey('min_avg_quality') } },
                 // Per-sample metadata is kept, without the row
                 { assert result.sample_metas.collect { sample -> sample[0] } == ['sample1', 'sample2'] },
                 { assert result.sample_metas.every { sample -> !sample[1].containsKey('row') && sample[1].pool == 'pool1' } },
@@ -69,7 +71,7 @@ nextflow_function {
                 { assert function.success },
                 { assert result.lanes.collect { lane -> lane[0].id } == ['sample1', 'sample2'] },
                 { assert result.lanes.every { lane -> lane[0].parts == 1 } },
-                { assert result.unit_panel_files.collect { unit -> unit[0] } == ['sample1', 'sample2'] },
+                { assert result.units.collect { unit -> unit[0] } == ['sample1', 'sample2'] },
             )
         }
     }

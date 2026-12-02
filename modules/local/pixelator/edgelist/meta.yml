@@ -22,8 +22,8 @@ input:
           `row` is the first samplesheet row listing the FASTQ input. Together with
           `id` it is used to name the FASTQs (and thus the outputs) uniquely.
           When `single_end` is true, `single_end_reverse` passes the FASTQ as the
-          reverse read instead of the forward read. The pipeline config passes
-          `min_avg_quality`, when set, as `--min-avg-quality`.
+          reverse read instead of the forward read.
+          `min_avg_quality` is required and passed as `--min-avg-quality`.
     - reads:
         type: file
         description: |

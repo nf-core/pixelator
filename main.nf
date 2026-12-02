@@ -32,9 +32,9 @@ include { collectVersions          } from 'plugin/nf-core-utils'
 workflow NFCORE_PIXELATOR {
 
     take:
-    lanes            // channel: [ meta, [path(sample_1.fq), path(sample_2.fq)], path(panel_file) | ], one per FASTQ input
-    unit_panel_files // channel: [ id, path(panel_file) | ]
-    sample_metas     // channel: [ sample_id, meta ]
+    lanes        // channel: [ meta, [path(sample_1.fq), path(sample_2.fq)], path(panel_file) | ], one per FASTQ input
+    units        // channel: [ id, meta, path(panel_file) | ], one per sample or pool
+    sample_metas // channel: [ sample_id, meta ]
 
     main:
 
@@ -45,7 +45,7 @@ workflow NFCORE_PIXELATOR {
     //
     PROXIOME(
         lanes,
-        unit_panel_files,
+        units,
         sample_metas
     )
 
@@ -81,8 +81,8 @@ workflow {
         params.outdir,
         params.input,
         params.input_basedir,
+        params.technology,
         [
-            technology: params.technology,
             design: params.design,
             sequencing_technology: params.sequencing_technology,
             // Defaults to null, so a value given on the command line arrives as a string
@@ -99,7 +99,7 @@ workflow {
     //
     NFCORE_PIXELATOR (
         PIPELINE_INITIALISATION.out.lanes,
-        PIPELINE_INITIALISATION.out.unit_panel_files,
+        PIPELINE_INITIALISATION.out.units,
         PIPELINE_INITIALISATION.out.sample_metas
     )
     //
