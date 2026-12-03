@@ -3,17 +3,14 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [[7.1.0dev]($tag_url)] - $date
+## [[7.1.0](https://github.com/nf-core/pixelator/releases/tag/7.1.0)] - 2026-12-03
 
 ### Minor
 
 #### Enhancements & fixes
 
-- Support different sequencing technologies. `--sequencing_technology` (`sbs`, the default, or `sbx` for Roche SBX) and a samplesheet column with the same name set how the edgelist step reads the FASTQ files and the default read quality threshold (20 for `sbs`, 5 for `sbx`).
-- Add `--reverse_read` and a `reverse_read` samplesheet column to pass single-end FASTQ files as the reverse read.
-- Add a `min_avg_quality` samplesheet column to set the edgelist read quality threshold per row. `--pna_edgelist_min_avg_quality` now defaults to the sequencing technology default.
-- Add `--design` (default `proxiome-v2`); the `design` samplesheet column is now optional and overrides it.
-- Allow the runs of a sample or pool to differ in sequencing technology, read direction and quality threshold, and to mix single-end and paired-end runs.
+- Support Roche SBX sequencing via new `--sequencing_technology` parameter and samplesheet column. By @ptajvar [#287](https://github.com/nf-core/pixelator/pull/287)
+- Allow mixing designs, read directions and quality thresholds across samplesheet rows. By @ptajvar [#287](https://github.com/nf-core/pixelator/pull/287)
 
 ### Patches
 
@@ -27,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 | Dependency    | Old version | New version |
 | ------------- | ----------- | ----------- |
+| `pixelator`   | 0.32.1      | 0.33.0      |
 | `pixelatorES` | 0.16.0      | 0.18.1      |
 
 ### Parameters

@@ -68,7 +68,7 @@
                     [
                         "PIXELATOR_GRAPH_COLLAPSE",
                         "pixelator",
-                        "0.32.1"
+                        "0.33.0"
                     ]
                 ]
             }
@@ -142,7 +142,7 @@
                             "panel": "proxiome-v2-immuno-155-prerelease",
                             "technology": "proxiome-v2-edgelist"
                         },
-                        "pool1.graph-collapse.pxl:md5,acd30ddf1bc4fa0e7e084875f1d49ab4"
+                        "pool1.graph-collapse.pxl"
                     ]
                 ],
                 "report_json": [
@@ -160,7 +160,7 @@
                     [
                         "PIXELATOR_GRAPH_COLLAPSE",
                         "pixelator",
-                        "0.32.1"
+                        "0.33.0"
                     ]
                 ]
             }

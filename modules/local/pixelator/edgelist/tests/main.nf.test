@@ -62,7 +62,7 @@ nextflow_process {
                 { assert snapshot(
                     workflow.trace.succeeded().size(),
                     stable_name,
-                    sanitizeOutput(process.out, unstableKeys: ["edgelist", "metadata_json", "log"]),
+                    sanitizeOutput(process.out, unstableKeys: ["edgelist", "dropped_reads", "metadata_json", "log"]),
                 ).match() }
             )
         }

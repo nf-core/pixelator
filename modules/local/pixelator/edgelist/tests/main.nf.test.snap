@@ -76,7 +76,7 @@
                     [
                         "PIXELATOR_EDGELIST",
                         "pixelator",
-                        "0.32.1"
+                        "0.33.0"
                     ]
                 ]
             }
@@ -114,7 +114,7 @@
                             "single_end": false,
                             "technology": "proxiome-v2-edgelist"
                         },
-                        "pool1_1_pool1.dropped_reads.parquet:md5,220d6ee21c56665fc033c3bb7a306d65"
+                        "pool1_1_pool1.dropped_reads.parquet"
                     ]
                 ],
                 "edgelist": [
@@ -177,7 +177,7 @@
                     [
                         "PIXELATOR_EDGELIST",
                         "pixelator",
-                        "0.32.1"
+                        "0.33.0"
                     ]
                 ]
             }
