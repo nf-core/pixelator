@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Lower high-memory process requests slightly so tasks fit standard cloud/HPC hosts. By @johandahlberg [#286](https://github.com/nf-core/pixelator/pull/286)
 - `--multiplet-recovery` and `--edge-cycle-verification` can now be set to false. By @Aratz [#288](https://github.com/nf-core/pixelator/pull/288)
-- Update pixelatorES to 0.18.1 and pass `--technology` to the experiment summary.
+- Update pixelatorES to 0.18.1 and pass `--technology` to the experiment summary. By @Aratz [#289](https://github.com/nf-core/pixelator/pull/289)
 
 ### Software dependencies
 
