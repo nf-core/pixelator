@@ -60,9 +60,9 @@ include { collectReportInputsFromTopic } from '../subworkflows/local/utils_nfcor
 
 workflow PROXIOME {
     take:
-    ch_lanes            // channel: [ meta, [path(sample_1.fq), path(sample_2.fq)], path(panel_file) | ], one per FASTQ input
-    ch_unit_panel_files // channel: [ id, path(panel_file) | ]
-    ch_sample_metas     // channel: [ sample_id, meta ], to restore the per-sample metadata after sample calling
+    ch_lanes        // channel: [ meta, [path(sample_1.fq), path(sample_2.fq)], path(panel_file) | ], one per FASTQ input
+    ch_units        // channel: [ id, meta, path(panel_file) | ], one per sample or pool
+    ch_sample_metas // channel: [ sample_id, meta ], to restore the per-sample metadata after sample calling
 
     main:
     //
@@ -80,13 +80,12 @@ workflow PROXIOME {
             // Order the lanes by samplesheet row, so that the input of aggregate does
             // not depend on the order in which the edgelist tasks finish (-resume stability)
             def sorted = data.sort(false) { item -> item[0].row }
-            // Remove the parts meta keys again
-            def newMeta = sorted[0][0].clone()
-            newMeta.remove('parts')
-            newMeta.remove('row')
             def parquet = sorted.collect { item -> item[1] }.flatten()
-            [newMeta, parquet]
+            [sorted[0][0].id, parquet]
         }
+        // The lane meta has per-lane keys (read settings, parts, row), so use the unit meta from the samplesheet
+        .join(ch_units)
+        .map { _id, parquet, meta, _panel_file -> [meta, parquet] }
 
     //
     // MODULE: Run pixelator single-cell-pna aggregate
@@ -99,7 +98,7 @@ workflow PROXIOME {
     //
     ch_graph_input = ch_aggregated
         .map { meta, parquet -> [meta.id, meta, parquet] }
-        .join(ch_unit_panel_files)
+        .join(ch_units.map { id, _meta, panel_file -> [id, panel_file] })
         .map { _id, meta, parquet, panel_file -> [meta, parquet, panel_file] }
 
     PIXELATOR_GRAPH(ch_graph_input)
@@ -184,6 +183,7 @@ workflow PROXIOME {
             ch_experiment_summary_input,
             ch_versions_yml,
             'edgelist_aggregate',
+            params.technology,
         )
     }
 

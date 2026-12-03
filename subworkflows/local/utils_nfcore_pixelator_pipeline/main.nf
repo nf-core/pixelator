@@ -33,7 +33,9 @@ workflow PIPELINE_INITIALISATION {
     outdir            //  string: The output directory where the results will be saved
     input             //  string: Path to input samplesheet
     input_basedir     //  string: Path to the base directory for relative paths resolving
-    technology        //  string: Technology of the samples, checked against the samplesheet
+    technology        //  string: --technology, checked against the samplesheet
+    sample_defaults   //     map: defaults for samplesheet columns left empty: design, sequencing_technology,
+                      //          reverse_read, min_avg_quality
     help              // boolean: Display help message and exit
     help_full         // boolean: Show the full help message
     show_hidden       // boolean: Show hidden parameters in the help message
@@ -121,8 +123,11 @@ workflow PIPELINE_INITIALISATION {
     //
     def rows = samplesheetToList(input, "${projectDir}/assets/schema_input.json")
         .withIndex()
-        .collect { row, index -> validate_input_samplesheet(inputBaseDir, row, index + 1) }
-    def units = group_samplesheet_units(rows, technology)
+        .collect { items, index ->
+            def settings = resolve_row_settings(items, sample_defaults)
+            validate_input_samplesheet(inputBaseDir, items, index + 1, settings)
+        }
+    def grouped = group_samplesheet_units(rows, technology)
 
     //
     // Validate design and panel samplesheet fields agains a dynamic set of allowed values
@@ -144,7 +149,7 @@ workflow PIPELINE_INITIALISATION {
     // Check every design/panel combination of the samplesheet once.
     // The lanes are only released when all of them are valid.
     ch_options_checked = channel
-        .fromList(units.options)
+        .fromList(grouped.options)
         .combine(ch_panel_options)
         .combine(ch_design_options)
         .map { options, panel_options, design_options ->
@@ -156,18 +161,18 @@ workflow PIPELINE_INITIALISATION {
         .map { _all_options -> true } // single value, so that `combine` below adds exactly one element
 
     ch_lanes = channel
-        .fromList(units.lanes)
+        .fromList(grouped.lanes)
         .combine(ch_options_checked)
         .map { meta, reads, panel_file, _checked -> [meta, reads, panel_file] }
 
-    ch_unit_panel_files = channel.fromList(units.unit_panel_files)
-    ch_sample_metas     = channel.fromList(units.sample_metas)
+    ch_units        = channel.fromList(grouped.units)
+    ch_sample_metas = channel.fromList(grouped.sample_metas)
 
     emit:
-    lanes            = ch_lanes
-    unit_panel_files = ch_unit_panel_files
-    sample_metas     = ch_sample_metas
-    versions         = ch_versions
+    lanes        = ch_lanes
+    units        = ch_units
+    sample_metas = ch_sample_metas
+    versions     = ch_versions
 }
 
 /*
@@ -218,20 +223,6 @@ workflow PIPELINE_COMPLETION {
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
 
-//
-// Validate channels from input samplesheet
-//
-def validateInputSamplesheet(input) {
-    def (metas, fastqs) = input[1..2]
-
-    // Check that multiple runs of the same sample are of the same datatype i.e. single-end / paired-end
-    def endedness_ok = metas.collect { meta -> meta.single_end }.unique().size == 1
-    if (!endedness_ok) {
-        error("Please check input samplesheet -> Multiple runs of a sample must be of the same datatype i.e. single-end or paired-end: ${metas[0].id}")
-    }
-
-    return [metas[0], fastqs]
-}
 //
 // Get attribute from genome config file e.g. fasta
 //
@@ -455,16 +446,78 @@ def get_data_basedir(URI samplesheet, String input_basedir) {
 }
 
 //
-// Resolve relative paths and check that all files exist.
+// What each sequencing technology implies for edgelist. Adding a technology only needs a new entry.
 //
-def validate_input_samplesheet(URI samplesheetUrl, items, int row) {
+def sequencing_profiles() {
+    return [
+        sbs: [reverse_read: false, min_avg_quality: 20, paired_end_ok: true],
+        sbx: [reverse_read: true, min_avg_quality: 5, paired_end_ok: false],
+    ]
+}
+
+//
+// The first candidate that is set: not null, '' or []. Unlike the Elvis operator it keeps false and 0.
+//
+def first_set(List candidates) {
+    return candidates.find { candidate -> candidate != null && candidate != '' && candidate != [] }
+}
+
+// nf-schema yields an empty list for a missing fastq_2, so check the value, not the size
+def is_paired_end(List items) {
+    def fq = items[2..-1]
+    return fq.size() == 2 && fq[1]
+}
+
+//
+// Resolve the design and how edgelist reads the FASTQ files of a samplesheet row
+// ([meta, panel_file, fastq_1, fastq_2]). A value in the samplesheet row wins over
+// the global parameter, which wins over the sequencing technology profile.
+// The edgelist module only sees how to read the FASTQ files (see edgelist_read_settings),
+// not which technology made them.
+//
+def resolve_row_settings(List items, Map defaults) {
+    def meta = items[0]
+    def paired_end = is_paired_end(items)
+
+    // Missing columns and empty cells arrive as null, [] or ''
+    def sequencing_technology = first_set([meta.sequencing_technology, defaults.sequencing_technology])
+    def profile = sequencing_profiles()[sequencing_technology]
+
+    // The global --reverse_read only applies to single-end rows.
+    def row_reverse = meta.reverse_read ? meta.reverse_read == 'yes' : null
+    def reverse = paired_end ? false : first_set([row_reverse, defaults.reverse_read, profile.reverse_read])
+    // An empty cell in this integer column is not a number, and 0 is a valid threshold
+    def row_quality = meta.min_avg_quality instanceof Number ? meta.min_avg_quality : null
+
+    return [
+        design: first_set([meta.design, defaults.design]),
+        sequencing_technology: sequencing_technology,
+        single_end: !paired_end,
+        single_end_reverse: reverse,
+        min_avg_quality: first_set([row_quality, defaults.min_avg_quality, profile.min_avg_quality]),
+    ]
+}
+
+//
+// Resolve relative paths and check that all files exist and that the row is consistent
+// with its resolved settings (see resolve_row_settings).
+//
+def validate_input_samplesheet(URI samplesheetUrl, List items, int row, Map settings) {
     def meta = items[0] + [row: row]
     def panel_file = items[1]
     def fq = items[2..-1]
+    def paired_end = is_paired_end(items)
 
-    // nf-schema yields an empty list for a missing fastq_2, so check the value, not the size
-    def paired_end = fq.size() == 2 && fq[1]
-    meta = meta + [single_end: !paired_end]
+    if (paired_end && !sequencing_profiles()[settings.sequencing_technology].paired_end_ok) {
+        error("ERROR: Please check input samplesheet -> sample '${meta.id}' has a fastq_2, but sequencing technology ${settings.sequencing_technology} takes only fastq_1.")
+    }
+    if (meta.reverse_read && paired_end) {
+        error("ERROR: Please check input samplesheet -> sample '${meta.id}' has a fastq_2, but reverse_read only applies to single-end samples.")
+    }
+
+    // Only the resolved settings are kept in the meta
+    meta = meta.findAll { key, _value -> !(key in ['sequencing_technology', 'reverse_read']) } +
+        settings.subMap(['design', 'single_end', 'single_end_reverse', 'min_avg_quality'])
     def panel_file_abs = resolve_relative_path(panel_file, samplesheetUrl)
     def fq1_abs = resolve_relative_path(fq[0], samplesheetUrl)
 
@@ -492,7 +545,28 @@ def validate_input_samplesheet(URI samplesheetUrl, items, int row) {
         error("ERROR: Please check input samplesheet -> `pool` must be different from `sample`: ${meta.id}")
     }
 
+    // The samplesheet schema only sees an explicit `design`, not the --design default
+    if (meta.pool && meta.design == 'proxiome-v1') {
+        error("ERROR: Please check input samplesheet -> sample '${meta.id}' is pooled, but pooled samples can only be used with the `proxiome-v2` design.")
+    }
+
     return [meta, panel_file_abs, reads]
+}
+
+//
+// The meta keys that say how edgelist reads one FASTQ input. These are set per samplesheet
+// row, so they can differ between the runs of a sample or pool and only belong in the meta of a lane.
+//
+def read_setting_keys() {
+    return ['single_end', 'single_end_reverse', 'min_avg_quality']
+}
+
+def edgelist_read_settings(Map meta) {
+    return meta.subMap(read_setting_keys())
+}
+
+def without_read_settings(Map meta) {
+    return meta.findAll { key, _value -> !(key in read_setting_keys()) }
 }
 
 //
@@ -517,9 +591,10 @@ def pool_meta(LinkedHashMap meta) {
 // units (the pool if the row has a `pool`, else the sample) and check that the rows
 // of a unit are consistent. Returns a map with:
 //   lanes:            [meta, reads, panel_file] per unique FASTQ input of a unit.
-//                     The meta is the unit meta, with the number of lanes (`parts`)
-//                     and the first samplesheet row listing the input (`row`).
-//   unit_panel_files: [unit id, panel_file]
+//                     The meta is the unit meta, with the number of lanes (`parts`),
+//                     the first samplesheet row listing the input (`row`) and how
+//                     edgelist reads the input (see edgelist_read_settings).
+//   units:            [unit id, unit meta, panel_file]. The unit meta has no lane-specific keys.
 //   sample_metas:     [sample id, meta], to restore the per-sample metadata after sample calling
 //   options:          distinct [design, panel] pairs to validate against pixelator
 //
@@ -538,14 +613,10 @@ def group_samplesheet_units(List rows, String technology) {
     }
 
     def lanes = []
-    def unit_panel_files = []
+    def units = []
     rows.groupBy { meta, _panel_file, _reads -> meta.pool ?: meta.id }.each { unit_id, unit_rows ->
         def (first_meta, _first_panel_file, _first_reads) = unit_rows[0]
         def is_pool = first_meta.pool
-
-        if (unit_rows.collect { meta, _panel_file, _reads -> meta.single_end }.unique().size() > 1) {
-            error("ERROR: Runs of the same ${is_pool ? 'pool' : 'sample'} must all be single-end or all paired-end.")
-        }
 
         if (unit_rows.collect { meta, _panel_file, _reads -> meta.design }.unique().size() > 1) {
             error("ERROR: Runs of the same sample or pool ('${unit_id}') must use the same design.")
@@ -563,18 +634,24 @@ def group_samplesheet_units(List rows, String technology) {
         // Example for pool1 (3 samples: sample1-3; 2 runs: original + re-sequencing), so 6 rows:
         // rows 1-3 (one per sample) list pool1_R1/R2.fastq.gz, rows 4-6 list pool1_reseq_R1/R2.fastq.gz
         def rows_by_reads = unit_rows.groupBy { _meta, _panel_file, reads -> reads }  // [[pool1_R1, pool1_R2]: [row1, row2, row3], [pool1_reseq_R1, pool1_reseq_R2]: [row4, row5, row6]]
-        def unit_meta = (is_pool ? pool_meta(first_meta) : without_row(first_meta)) + [parts: rows_by_reads.size()]  // [id: 'pool1', pool: 'pool1', ..., parts: 2] (2 unique FASTQ pairs, not the 3 samples)
+        def unit_meta = without_read_settings(is_pool ? pool_meta(first_meta) : without_row(first_meta))  // [id: 'pool1', pool: 'pool1', ...]
+        def lane_meta = unit_meta + [parts: rows_by_reads.size()]  // + [parts: 2] (2 unique FASTQ pairs, not the 3 samples)
         rows_by_reads.each { reads, reads_rows ->  // 1st: reads = [pool1_R1, pool1_R2], reads_rows = [row1, row2, row3]
             def first_row = reads_rows.collect { meta, _panel_file, _reads -> meta.row }.min()  // 1st: [1, 2, 3].min() = 1, 2nd: [4, 5, 6].min() = 4
-            lanes << [unit_meta + [row: first_row], reads, panel_files[0]]  // 1st: [[id: 'pool1', ..., parts: 2, row: 1], [pool1_R1, pool1_R2], panel]
+            // A FASTQ listed on several rows (the samples of a pool) must be read the same way on each of them
+            def read_settings = reads_rows.collect { meta, _panel_file, _reads -> edgelist_read_settings(meta) }.unique()
+            if (read_settings.size() > 1) {
+                error("ERROR: Please check input samplesheet -> ${reads[0]} is listed on several rows with a different sequencing_technology, reverse_read or min_avg_quality.")
+            }
+            lanes << [lane_meta + [row: first_row] + read_settings[0], reads, panel_files[0]]  // 1st: [[id: 'pool1', ..., parts: 2, row: 1, single_end: false, ...], [pool1_R1, pool1_R2], panel]
         }
-        unit_panel_files << [unit_id, panel_files[0]]
+        units << [unit_id, unit_meta, panel_files[0]]
     }
 
     return [
         lanes: lanes,
-        unit_panel_files: unit_panel_files,
-        sample_metas: rows.collect { meta, _panel_file, _reads -> [meta.id, without_row(meta)] }.unique(),
+        units: units,
+        sample_metas: rows.collect { meta, _panel_file, _reads -> [meta.id, without_read_settings(without_row(meta))] }.unique(),
         options: rows.collect { meta, _panel_file, _reads -> [design: meta.design, panel: meta.panel] }.unique(),
     ]
 }

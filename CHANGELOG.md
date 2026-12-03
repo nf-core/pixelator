@@ -3,6 +3,42 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [[7.1.0](https://github.com/nf-core/pixelator/releases/tag/7.1.0)] - 2026-12-03
+
+### Minor
+
+#### Enhancements & fixes
+
+- Support Roche SBX sequencing via new `--sequencing_technology` parameter and samplesheet column. By @ptajvar [#287](https://github.com/nf-core/pixelator/pull/287)
+- Allow mixing designs, read directions and quality thresholds across samplesheet rows. By @ptajvar [#287](https://github.com/nf-core/pixelator/pull/287)
+
+### Patches
+
+#### Enhancements & fixes
+
+- Lower high-memory process requests slightly so tasks fit standard cloud/HPC hosts. By @johandahlberg [#286](https://github.com/nf-core/pixelator/pull/286)
+- `--multiplet-recovery` and `--edge-cycle-verification` can now be set to false. By @Aratz [#288](https://github.com/nf-core/pixelator/pull/288)
+- Update pixelatorES to 0.18.1 and pass `--technology` to the experiment summary. By @Aratz [#289](https://github.com/nf-core/pixelator/pull/289)
+
+### Software dependencies
+
+| Dependency    | Old version | New version |
+| ------------- | ----------- | ----------- |
+| `pixelator`   | 0.32.1      | 0.33.0      |
+| `pixelatorES` | 0.16.0      | 0.18.1      |
+
+### Parameters
+
+| Old parameter                    | New parameter                                          |
+| -------------------------------- | ------------------------------------------------------ |
+|                                  | `--design` (default `proxiome-v2`)                     |
+|                                  | `--sequencing_technology` (default `sbs`)              |
+|                                  | `--reverse_read`                                       |
+| `--pna_edgelist_min_avg_quality` | `--pna_edgelist_min_avg_quality` (default: technology) |
+
+> [!NOTE]
+> Parameter has been **updated** if both old and new parameter information is present.
+
 ## [[7.0.0](https://github.com/nf-core/pixelator/releases/tag/7.0.0)] - 2026-11-16
 
 ### Major

@@ -70,14 +70,14 @@
                             "panel": "proxiome-v2-immuno-155-prerelease",
                             "technology": "proxiome-v2"
                         },
-                        "sample1.report.json:md5,622ad7e4d4beafb58c0d658ef42f3f4d"
+                        "sample1.report.json"
                     ]
                 ],
                 "versions_pixelator": [
                     [
                         "PIXELATOR_ANALYSIS",
                         "pixelator",
-                        "0.32.1"
+                        "0.33.0"
                     ]
                 ]
             }
@@ -154,7 +154,7 @@
                     [
                         "PIXELATOR_ANALYSIS",
                         "pixelator",
-                        "0.32.1"
+                        "0.33.0"
                     ]
                 ]
             }
