@@ -107,8 +107,8 @@ The pipeline will auto-detect whether a sample is single- or paired-end based on
 
 ### Sequencing technology
 
-The sequencing technology sets which read each FASTQ file is passed as in the edgelist step,
-and the read quality threshold.
+The sequencing technology determines whether a single-end `fastq_1` is passed to the edgelist step as the forward
+or the reverse read, and which read quality threshold the edgelist step uses.
 
 | Sequencing technology | Platforms           | FASTQ files           | Edgelist input                                      | Quality threshold |
 | --------------------- | ------------------- | --------------------- | --------------------------------------------------- | ----------------- |
@@ -118,26 +118,21 @@ and the read quality threshold.
 
 Whether a sample is paired- or single-end comes from the samplesheet. With `sbx`, samples must not have a `fastq_2`.
 
-SBX base qualities are lower than the observed error rate suggests, so with the default threshold of 20 many
-good reads are dropped. With `sbx` the pipeline therefore lowers the quality threshold to 5.
+Quality scores from SBX do not mean the same as quality scores from SBS: an SBX base call is more accurate than
+an SBS base call with the same score. The quality threshold is therefore adjusted for `sbx`, from 20 to 5, so
+that good reads are not dropped.
 
-The sequencing technology and the read direction can be set for the whole run or for each samplesheet row.
-For each row, the pipeline uses the first of these that is set:
+The sequencing technology, the read direction and the quality threshold can be set for the whole run or for each
+samplesheet row. For each row, the pipeline uses the first of these that is set:
 
-1. The `sequencing_technology` and `reverse_read` columns of the samplesheet. A missing column or an empty
-   cell counts as not set.
-2. The `--sequencing_technology` and `--reverse_read` parameters.
-3. The defaults: `sbs`, and a reverse read only with `sbx`.
+1. The `sequencing_technology`, `reverse_read` and `min_avg_quality` columns of the samplesheet. A missing column
+   or an empty cell counts as not set.
+2. The `--sequencing_technology`, `--reverse_read` and `--pna_edgelist_min_avg_quality` parameters.
+3. The defaults of the sequencing technology (see the table above), which is `sbs` if not set.
 
-`reverse_read` (`yes` or `no`) and `--reverse_read` only apply to single-end rows. Setting `reverse_read` on a
-row with a `fastq_2` is an error, while `--reverse_read` leaves those rows as they are.
-
-For example, if the forward read of a paired-end run has poor quality but the reverse read is long enough on its
-own, put the R2 file in `fastq_1` and set `reverse_read` to `yes` (or run with `--reverse_read` for all samples).
-This keeps the `sbs` quality threshold of 20 and passes R2 as the reverse read.
-
-The quality threshold follows the same order: the `min_avg_quality` column, then `--pna_edgelist_min_avg_quality`,
-then the sequencing technology default.
+> [!WARNING]
+> `reverse_read` (`yes` or `no`) and `--reverse_read` only apply to single-end rows. Setting `reverse_read` on a
+> row with a `fastq_2` is an error, while `--reverse_read` leaves those rows as they are.
 
 Runs of the same sample or pool can come from different sequencing technologies, for example an SBS run and an
 SBX re-sequencing of the same library. A FASTQ file that is listed on several rows, such as the samples of a
