@@ -24,6 +24,10 @@ process PIXELATOR_EDGELIST {
 
     script:
     def args = task.ext.args ?: ''
+    // Resolved per samplesheet row, so there is no sensible default here
+    if (meta.min_avg_quality == null) {
+        error("ERROR: PIXELATOR_EDGELIST needs `min_avg_quality` in the meta of '${meta.id}'.")
+    }
     // The samplesheet schema requires exactly one of `panel` and `panel_file`
     def panel_opt = "--panel ${meta.panel ?: panel_file}"
     def read_list = reads instanceof List ? reads : [reads]
@@ -34,9 +38,11 @@ process PIXELATOR_EDGELIST {
     def unit_prefix = "${meta.id}_${meta.row}"
     def staged_reads = read_list.collect { read -> "${unit_prefix}_${read.name}".toString() }
     def link_cmd = [read_list, staged_reads].transpose().collect { read, staged -> "ln -s ${read} ${staged}" }.join('\n    ')
-    def read_args = meta.single_end
-        ? "--read-forward ${staged_reads[0]}"
-        : "--read-forward ${staged_reads[0]} --read-reverse ${staged_reads[1]}"
+    def read_args = !meta.single_end
+        ? "--read-forward ${staged_reads[0]} --read-reverse ${staged_reads[1]}"
+        : meta.single_end_reverse
+            ? "--read-reverse ${staged_reads[0]}"
+            : "--read-forward ${staged_reads[0]}"
     def sample_name = task.ext.prefix ?: "${meta.id}"
     def log_prefix = task.ext.prefix ?: unit_prefix
 
@@ -52,6 +58,7 @@ process PIXELATOR_EDGELIST {
         --sample-name ${sample_name} \\
         ${panel_opt} \\
         --design ${meta.design} \\
+        --min-avg-quality ${meta.min_avg_quality} \\
         --threads ${task.cpus} \\
         --output . \\
         ${args}

@@ -1,0 +1,113 @@
+nextflow_function {
+
+    name "Test samplesheet row settings"
+    script "../main.nf"
+    function "resolve_row_settings"
+    tag "subworkflows"
+    tag "subworkflows_local"
+    tag "utils_nfcore_pixelator_pipeline"
+
+    // Inputs are a samplesheet row as returned by samplesheetToList ([meta, panel_file, fastq_1, fastq_2])
+    // and the pipeline defaults. The FASTQ files are not read, so plain names are used.
+
+    test("Paired-end SBS row - read as forward and reverse, default design and quality") {
+
+        when {
+            function {
+                """
+                input[0] = [ [ id:'sample1', panel:'p' ], [], 's1_R1.fastq.gz', 's1_R2.fastq.gz' ]
+                input[1] = [ design:'proxiome-v2', sequencing_technology:'sbs', reverse_read:null, min_avg_quality:null ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                { assert function.result == [ design:'proxiome-v2', sequencing_technology:'sbs', single_end:false, single_end_reverse:false, min_avg_quality:20 ] },
+            )
+        }
+    }
+
+    test("Single-end SBX row - read as reverse with a lower quality threshold") {
+
+        when {
+            function {
+                """
+                input[0] = [ [ id:'sample1', design:'proxiome-v1', panel:'p', sequencing_technology:'sbx' ], [], 's1.fastq.gz', [] ]
+                input[1] = [ design:'proxiome-v2', sequencing_technology:'sbs', reverse_read:null, min_avg_quality:null ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                // The samplesheet values win over the defaults
+                { assert function.result == [ design:'proxiome-v1', sequencing_technology:'sbx', single_end:true, single_end_reverse:true, min_avg_quality:5 ] },
+            )
+        }
+    }
+
+    test("Single-end row - samplesheet columns win over the global parameters") {
+
+        when {
+            function {
+                """
+                input[0] = [ [ id:'sample1', panel:'p', reverse_read:'no', min_avg_quality:0 ], [], 's1.fastq.gz', [] ]
+                input[1] = [ design:'proxiome-v2', sequencing_technology:'sbx', reverse_read:true, min_avg_quality:12 ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                { assert function.result.single_end_reverse == false },
+                // 0 is a valid threshold, not an empty cell
+                { assert function.result.min_avg_quality == 0 },
+            )
+        }
+    }
+
+    test("Single-end row - global parameters win over the technology profile") {
+
+        when {
+            function {
+                """
+                input[0] = [ [ id:'sample1', panel:'p', min_avg_quality:'' ], [], 's1.fastq.gz', [] ]
+                input[1] = [ design:'proxiome-v2', sequencing_technology:'sbx', reverse_read:false, min_avg_quality:12 ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                // false is a set value, not a missing one
+                { assert function.result.single_end_reverse == false },
+                { assert function.result.min_avg_quality == 12 },
+            )
+        }
+    }
+
+    test("Paired-end row - the global --reverse_read does not apply") {
+
+        when {
+            function {
+                """
+                input[0] = [ [ id:'sample1', panel:'p' ], [], 's1_R1.fastq.gz', 's1_R2.fastq.gz' ]
+                input[1] = [ design:'proxiome-v2', sequencing_technology:'sbs', reverse_read:true, min_avg_quality:null ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                { assert function.result.single_end == false },
+                { assert function.result.single_end_reverse == false },
+            )
+        }
+    }
+}
