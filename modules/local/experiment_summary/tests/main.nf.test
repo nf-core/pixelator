@@ -37,6 +37,7 @@ nextflow_process {
                     '    Nextflow: 25.10.4',
                 ).collectFile(name: 'software_versions.yml', newLine: true)
                 input[3] = 'edgelist_aggregate'
+                input[4] = 'proxiome-v2'
                 """
             }
         }
@@ -137,6 +138,7 @@ nextflow_process {
                     '    Nextflow: 25.10.4',
                 ).collectFile(name: 'software_versions.yml', newLine: true)
                 input[3] = 'edgelist_aggregate'
+                input[4] = 'proxiome-v2'
                 """
             }
         }

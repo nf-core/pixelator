@@ -184,6 +184,7 @@ workflow PROXIOME {
             ch_experiment_summary_input,
             ch_versions_yml,
             'edgelist_aggregate',
+            params.technology,
         )
     }
 
