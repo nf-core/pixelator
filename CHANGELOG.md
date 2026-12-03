@@ -3,6 +3,8 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [[7.2.0dev]($tag_url)] - $date
+
 ## [[7.1.0](https://github.com/nf-core/pixelator/releases/tag/7.1.0)] - 2026-12-03
 
 ### Minor
