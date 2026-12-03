@@ -43,6 +43,13 @@ input:
           labels in `result_stages`, e.g. `edgelist_aggregate` for the edgelist /
           aggregate front end. Determines how the report interprets the staged
           stage folders.
+  - - technology:
+        type: string
+        description: |
+          Technology of the experiment, with the same values as the pipeline
+          `--technology` parameter (`proxiome-v1`, `proxiome-v2`, `hashed_samples`
+          or `nonhashed_samples`). Hashed technologies require a `pool` column in the
+          samplesheet and pool QC reports; for unhashed ones the `pool` column is ignored.
 output:
   html:
     - - meta:
