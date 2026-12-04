@@ -46,7 +46,7 @@ nextflow_workflow {
         }
     }
 
-    test("Invalid characters in sample, sample_alias, condition, or pool - fails") {
+    test("Invalid characters in sample or pool - fails") {
 
         when {
             params {
@@ -84,23 +84,21 @@ nextflow_workflow {
                 { assert output.contains("Pool name must contain only letters, digits, underscores, or hyphens (A-Za-z0-9_-) and cannot be only a number") },
                 { assert output.contains("Entry 1: Error for field 'sample' (sample.1):") },
                 { assert output.contains("Sample name must contain only letters, digits, underscores, or hyphens (A-Za-z0-9_-) and cannot be only a number") },
-                { assert output.contains("Entry 1: Error for field 'sample_alias' (s1/a):") },
-                { assert output.contains("Sample alias must contain only letters, digits, underscores, or hyphens (A-Za-z0-9_-) and cannot be only a number") },
-                { assert output.contains("Entry 1: Error for field 'condition' (cond@1):") },
-                { assert output.contains("Condition must contain only letters, digits, underscores, or hyphens (A-Za-z0-9_-) and cannot be only a number") },
+                { assert !output.contains("Error for field 'sample_alias'") },
+                { assert !output.contains("Error for field 'condition'") },
             )
         }
     }
 
-    test("Numeric-only values in sample, sample_alias, condition, or pool - fails") {
+    test("Numeric-only values in sample or pool - fails") {
 
         when {
             params {
                 def samplesheet = file("${workDir}/samplesheet.csv")
                 samplesheet.text = [
                     "pool,hash_index,sample,sample_alias,condition,design,panel,fastq_1,fastq_2",
-                    "1,1,2,3,4,proxiome-v2,proxiome-v2-immuno-155-v2.0,a_R1.fastq.gz,a_R2.fastq.gz",
-                    "01,2,02,-3,04,proxiome-v2,proxiome-v2-immuno-155-v2.0,a_R1.fastq.gz,a_R2.fastq.gz",
+                    "1,1,2,s1,control,proxiome-v2,proxiome-v2-immuno-155-v2.0,a_R1.fastq.gz,a_R2.fastq.gz",
+                    "01,2,02,s2,treatment,proxiome-v2,proxiome-v2-immuno-155-v2.0,a_R1.fastq.gz,a_R2.fastq.gz",
                 ].join("\n") + "\n"
                 input      = samplesheet.toString()
                 technology = "proxiome-v2"
@@ -129,12 +127,8 @@ nextflow_workflow {
                 { assert workflow.failed },
                 { assert output.contains("Entry 1: Error for field 'pool' (1): Value is [integer] but should be [string] (Pool name must contain only letters, digits, underscores, or hyphens (A-Za-z0-9_-) and cannot be only a number)") },
                 { assert output.contains("Entry 1: Error for field 'sample' (2): Value is [integer] but should be [string] (Sample name must contain only letters, digits, underscores, or hyphens (A-Za-z0-9_-) and cannot be only a number)") },
-                { assert output.contains("Entry 1: Error for field 'sample_alias' (3): Value is [integer] but should be [string] (Sample alias must contain only letters, digits, underscores, or hyphens (A-Za-z0-9_-) and cannot be only a number)") },
-                { assert output.contains("Entry 1: Error for field 'condition' (4): Value is [integer] but should be [string] (Condition must contain only letters, digits, underscores, or hyphens (A-Za-z0-9_-) and cannot be only a number)") },
                 { assert output.contains("Entry 2: Error for field 'pool' (01): \"01\" does not match regular expression ^(?!-?[0-9]+\$)[A-Za-z0-9_-]+\$ (Pool name must contain only letters, digits, underscores, or hyphens (A-Za-z0-9_-) and cannot be only a number)") },
                 { assert output.contains("Entry 2: Error for field 'sample' (02): \"02\" does not match regular expression ^(?!-?[0-9]+\$)[A-Za-z0-9_-]+\$ (Sample name must contain only letters, digits, underscores, or hyphens (A-Za-z0-9_-) and cannot be only a number)") },
-                { assert output.contains("Entry 2: Error for field 'sample_alias' (-3): Value is [integer] but should be [string] (Sample alias must contain only letters, digits, underscores, or hyphens (A-Za-z0-9_-) and cannot be only a number)") },
-                { assert output.contains("Entry 2: Error for field 'condition' (04): \"04\" does not match regular expression ^(?!-?[0-9]+\$)[A-Za-z0-9_-]+\$ (Condition must contain only letters, digits, underscores, or hyphens (A-Za-z0-9_-) and cannot be only a number)") },
             )
         }
     }

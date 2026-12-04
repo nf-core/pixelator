@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Enhancements & fixes
 
-- Require `pool`, `sample`, `sample_alias`, and `condition` to match `A-Za-z0-9_-` and not be purely numeric.
+- Require `pool` and `sample` to match `A-Za-z0-9_-` and not be purely numeric.
 
 ## [[7.1.0](https://github.com/nf-core/pixelator/releases/tag/7.1.0)] - 2026-12-03
 
