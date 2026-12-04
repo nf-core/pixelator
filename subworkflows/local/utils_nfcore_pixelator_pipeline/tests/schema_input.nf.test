@@ -1,11 +1,12 @@
 nextflow_workflow {
 
     name "Test input samplesheet schema validation"
-    script "../subworkflows/nf-core/utils_nfschema_plugin/main.nf"
+    script "../../../nf-core/utils_nfschema_plugin/main.nf"
     workflow "UTILS_NFSCHEMA_PLUGIN"
 
     tag "subworkflows"
     tag "subworkflows_local"
+    tag "utils_nfcore_pixelator_pipeline"
     tag "schema_input"
 
     test("Valid samplesheet identifiers - passes") {
