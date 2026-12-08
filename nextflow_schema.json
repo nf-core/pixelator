@@ -232,9 +232,18 @@
                     "default": 6,
                     "minimum": 2
                 },
-                "pna_graph_collapse_hamming_threshold": {
+                "pna_graph_collapse_distance_metric": {
+                    "fa_icon": "fas fa-ruler",
+                    "description": "Distance metric used to compare a searched node's UMI with a candidate's UMI.",
+                    "help_text": "- `levenshtein`: edit distance, counting substitutions, insertions and deletions. Catches indel errors, which shift every base after them and are common in Roche SBX data.\n- `hamming`: number of mismatched positions between equal-length UMIs. Counts substitutions only.\n\nWith `levenshtein`, a `--pna_graph_collapse_distance_threshold` of 0 or 1 is checked as Hamming distance, and pixelator logs a warning.",
+                    "type": "string",
+                    "default": "levenshtein",
+                    "enum": ["levenshtein", "hamming"]
+                },
+                "pna_graph_collapse_distance_threshold": {
                     "fa_icon": "fas fa-not-equal",
-                    "description": "Maximum Hamming distance (inclusive) between a searched node's UMI and a candidate's UMI for the node to be collapsed into that candidate.",
+                    "description": "Maximum distance (inclusive), in the metric set by `--pna_graph_collapse_distance_metric`, between a searched node's UMI and a candidate's UMI for the node to be collapsed into that candidate.",
+                    "help_text": "With the `levenshtein` metric, thresholds of 0 and 1 are checked as Hamming distance, since an indel within a fixed-length UMI costs at least two edits.",
                     "type": "integer",
                     "default": 2,
                     "minimum": 0
