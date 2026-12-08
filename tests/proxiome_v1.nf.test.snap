@@ -175,7 +175,7 @@
                     "pixelator": "0.33.0"
                 },
                 "Workflow": {
-                    "nf-core/pixelator": "v7.1.0"
+                    "nf-core/pixelator": "v7.2.0dev"
                 }
             }
         ],
@@ -211,7 +211,7 @@
                     "pixelator": "0.33.0"
                 },
                 "Workflow": {
-                    "nf-core/pixelator": "v7.1.0"
+                    "nf-core/pixelator": "v7.2.0dev"
                 }
             },
             [
