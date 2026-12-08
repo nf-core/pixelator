@@ -159,11 +159,8 @@ workflow PROXIOME {
     // MODULE: Run pixelator single-cell analysis
     //
     ch_analysis_input = ch_sample_called.mix(ch_denoise_split.single)
-    ch_analysis = channel.empty()
-    if (!params.skip_analysis) {
-        PIXELATOR_ANALYSIS ( ch_analysis_input )
-        ch_analysis = PIXELATOR_ANALYSIS.out.pixelfile
-    }
+    PIXELATOR_ANALYSIS ( ch_analysis_input )
+    ch_analysis = PIXELATOR_ANALYSIS.out.pixelfile
 
     // Prepare all data needed by reporting for each pixelator step
     if (!params.skip_experiment_summary) {

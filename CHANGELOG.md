@@ -5,6 +5,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [[7.2.0dev]($tag_url)] - $date
 
+### Parameters
+
+| Old parameter     | New parameter |
+| ----------------- | ------------- |
+| `--skip_analysis` |               |
+
 ## [[7.1.0](https://github.com/nf-core/pixelator/releases/tag/7.1.0)] - 2026-12-03
 
 ### Minor

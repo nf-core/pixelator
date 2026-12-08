@@ -353,11 +353,6 @@
             "type": "object",
             "fa_icon": "fas fa-chart-line",
             "properties": {
-                "skip_analysis": {
-                    "description": "Skip analysis step",
-                    "fa_icon": "fas fa-forward",
-                    "type": "boolean"
-                },
                 "pna_analysis_compute_proximity": {
                     "description": "Compute proximity scores",
                     "fa_icon": "fas fa-ruler-combined",
