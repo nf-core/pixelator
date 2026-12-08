@@ -5,6 +5,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [[7.2.0dev]($tag_url)] - $date
 
+### Minor
+
+#### Enhancements & fixes
+
+- Graph-collapse uses Levenshtein (edit) distance by default, so UMI insertion and deletion errors are corrected too. This mainly helps Roche SBX data. Select the metric with the new `--pna_graph_collapse_distance_metric` (`levenshtein` or `hamming`). `--pna_graph_collapse_hamming_threshold` is replaced by `--pna_graph_collapse_distance_threshold`. By @ptajvar
+
+### Parameters
+
+| Old parameter                            | New parameter                                                  |
+| ---------------------------------------- | -------------------------------------------------------------- |
+|                                          | `--pna_graph_collapse_distance_metric` (default `levenshtein`) |
+| `--pna_graph_collapse_hamming_threshold` | `--pna_graph_collapse_distance_threshold` (default `2`)        |
+
+> [!NOTE]
+> Parameter has been **updated** if both old and new parameter information is present.
+> Parameter has been **added** if just the new parameter information is present.
+
 ## [[7.1.0](https://github.com/nf-core/pixelator/releases/tag/7.1.0)] - 2026-12-03
 
 ### Minor

@@ -154,25 +154,25 @@
             ],
             {
                 "PIXELATOR_AGGREGATE": {
-                    "pixelator": "0.33.0"
+                    "pixelator": "0.33.0.post1.dev4+gcd78e83f9.d20261208"
                 },
                 "PIXELATOR_ANALYSIS": {
-                    "pixelator": "0.33.0"
+                    "pixelator": "0.33.0.post1.dev4+gcd78e83f9.d20261208"
                 },
                 "PIXELATOR_DENOISE": {
-                    "pixelator": "0.33.0"
+                    "pixelator": "0.33.0.post1.dev4+gcd78e83f9.d20261208"
                 },
                 "PIXELATOR_EDGELIST": {
-                    "pixelator": "0.33.0"
+                    "pixelator": "0.33.0.post1.dev4+gcd78e83f9.d20261208"
                 },
                 "PIXELATOR_GRAPH": {
-                    "pixelator": "0.33.0"
+                    "pixelator": "0.33.0.post1.dev4+gcd78e83f9.d20261208"
                 },
                 "PIXELATOR_GRAPH_COLLAPSE": {
-                    "pixelator": "0.33.0"
+                    "pixelator": "0.33.0.post1.dev4+gcd78e83f9.d20261208"
                 },
                 "PIXELATOR_LIST_OPTIONS": {
-                    "pixelator": "0.33.0"
+                    "pixelator": "0.33.0.post1.dev4+gcd78e83f9.d20261208"
                 },
                 "Workflow": {
                     "nf-core/pixelator": "v7.2.0dev"
@@ -190,25 +190,25 @@
             34,
             {
                 "PIXELATOR_AGGREGATE": {
-                    "pixelator": "0.33.0"
+                    "pixelator": "0.33.0.post1.dev4+gcd78e83f9.d20261208"
                 },
                 "PIXELATOR_ANALYSIS": {
-                    "pixelator": "0.33.0"
+                    "pixelator": "0.33.0.post1.dev4+gcd78e83f9.d20261208"
                 },
                 "PIXELATOR_DENOISE": {
-                    "pixelator": "0.33.0"
+                    "pixelator": "0.33.0.post1.dev4+gcd78e83f9.d20261208"
                 },
                 "PIXELATOR_EDGELIST": {
-                    "pixelator": "0.33.0"
+                    "pixelator": "0.33.0.post1.dev4+gcd78e83f9.d20261208"
                 },
                 "PIXELATOR_GRAPH": {
-                    "pixelator": "0.33.0"
+                    "pixelator": "0.33.0.post1.dev4+gcd78e83f9.d20261208"
                 },
                 "PIXELATOR_GRAPH_COLLAPSE": {
-                    "pixelator": "0.33.0"
+                    "pixelator": "0.33.0.post1.dev4+gcd78e83f9.d20261208"
                 },
                 "PIXELATOR_LIST_OPTIONS": {
-                    "pixelator": "0.33.0"
+                    "pixelator": "0.33.0.post1.dev4+gcd78e83f9.d20261208"
                 },
                 "Workflow": {
                     "nf-core/pixelator": "v7.2.0dev"

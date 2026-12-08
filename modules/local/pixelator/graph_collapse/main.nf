@@ -2,9 +2,12 @@ process PIXELATOR_GRAPH_COLLAPSE {
     tag "${meta.id}"
     label 'process_high'
 
+    // TODO: Temporary pin to the pixelator PR #587 image (graph-collapse --distance-metric/--distance-threshold).
+    // Switch back to the released pixelator version once it is out, and revert the pixelator
+    // version in tests/*.nf.test.snap. https://github.com/PixelgenTechnologies/pixelator/pull/587
     container "${params.pixelator_container?:workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container
-        ? 'ghcr.io/pixelgentechnologies/pixelator:0.33.0'
-        : 'ghcr.io/pixelgentechnologies/pixelator:0.33.0'}"
+        ? 'ghcr.io/pixelgentechnologies/pixelator:sha-cd78e83'
+        : 'ghcr.io/pixelgentechnologies/pixelator:sha-cd78e83'}"
 
     input:
     tuple val(meta), path(data)
