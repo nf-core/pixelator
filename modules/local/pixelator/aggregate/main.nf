@@ -6,8 +6,8 @@ process PIXELATOR_AGGREGATE {
     // Switch back to the released pixelator version once it is out, and revert the pixelator
     // version in tests/*.nf.test.snap. https://github.com/PixelgenTechnologies/pixelator/pull/587
     container "${params.pixelator_container?:workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container
-        ? 'ghcr.io/pixelgentechnologies/pixelator:sha-cd78e83'
-        : 'ghcr.io/pixelgentechnologies/pixelator:sha-cd78e83'}"
+        ? 'ghcr.io/pixelgentechnologies/pixelator:sha-548a4ee'
+        : 'ghcr.io/pixelgentechnologies/pixelator:sha-548a4ee'}"
 
     input:
     tuple val(meta), path(edgelist_parquet, arity: '1..*', stageAs: "edgelist/*")
