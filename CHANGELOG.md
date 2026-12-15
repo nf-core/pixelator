@@ -5,6 +5,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [[7.2.0dev]($tag_url)] - $date
 
+### Enhancements & fixes
+
+- Require `pool` and `sample` to match `A-Za-z0-9_-` and not be purely numeric.
+
 ## [[7.1.0](https://github.com/nf-core/pixelator/releases/tag/7.1.0)] - 2026-12-03
 
 ### Minor
