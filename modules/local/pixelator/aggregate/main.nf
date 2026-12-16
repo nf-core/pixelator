@@ -38,7 +38,7 @@ process PIXELATOR_AGGREGATE {
         --output . \\
         --sample-name ${prefix} \\
         --threads ${task.cpus} \\
-        --memory ${Math.ceil(task.memory.toMega() * memory_factor).intValue()}M \\
+        --memory ${(task.memory.toBytes() * memory_factor).longValue()} \\
         ${args} \\
         ${edgelist_args}
     """

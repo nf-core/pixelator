@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Enhancements & fixes
 
 - Require `pool` and `sample` to match `A-Za-z0-9_-` and not be purely numeric.
+- Pass `--memory` to `aggregate` and `graph-collapse` in bytes, to avoid MB vs MiB ambiguity.
 
 ## [[7.1.0](https://github.com/nf-core/pixelator/releases/tag/7.1.0)] - 2026-12-03
 
