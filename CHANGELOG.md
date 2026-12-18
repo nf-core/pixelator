@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 #### Enhancements & fixes
 
 - Graph-collapse uses Levenshtein (edit) distance by default, so UMI insertion and deletion errors are corrected too. This mainly helps Roche SBX data. Select the metric with the new `--pna_graph_collapse_distance_metric` (`levenshtein` or `hamming`). `--pna_graph_collapse_hamming_threshold` is replaced by `--pna_graph_collapse_distance_threshold`. By @ptajvar
+- Require `pool` and `sample` to match `A-Za-z0-9_-` and not be purely numeric.
+- Pass `--memory` to `aggregate` and `graph-collapse` in bytes, to avoid MB vs MiB ambiguity.
 
 ### Parameters
 

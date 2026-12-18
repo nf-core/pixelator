@@ -70,9 +70,9 @@
         "properties": {
             "pool": {
                 "type": "string",
-                "pattern": "^\\S+$",
-                "errorMessage": "pool ID cannot contain spaces",
-                "description": "Pool name (no spaces). Must differ from sample.",
+                "pattern": "^(?!-?[0-9]+$)[A-Za-z0-9_-]+$",
+                "errorMessage": "Pool name must contain only letters, digits, underscores, or hyphens (A-Za-z0-9_-) and cannot be only a number",
+                "description": "Pool name (only A-Za-z0-9_-, cannot be only a number). Must differ from sample.",
                 "meta": ["pool"]
             },
             "hash_index": {
@@ -81,9 +81,9 @@
             },
             "sample": {
                 "type": "string",
-                "pattern": "^\\S+$",
-                "errorMessage": "Sample name must be provided and cannot contain spaces",
-                "description": "Sample name (no spaces).",
+                "pattern": "^(?!-?[0-9]+$)[A-Za-z0-9_-]+$",
+                "errorMessage": "Sample name must contain only letters, digits, underscores, or hyphens (A-Za-z0-9_-) and cannot be only a number",
+                "description": "Sample name (only A-Za-z0-9_-, cannot be only a number).",
                 "meta": ["id"]
             },
             "sample_alias": {

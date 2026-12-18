@@ -43,7 +43,7 @@ process PIXELATOR_GRAPH_COLLAPSE {
         graph-collapse \\
         --design ${meta.design} \\
         --output . \\
-        --memory ${Math.ceil(task.memory.toMega() * memory_factor).intValue()}M \\
+        --memory ${(task.memory.toBytes() * memory_factor).longValue()} \\
         ${args} \\
         ${data}
     """
