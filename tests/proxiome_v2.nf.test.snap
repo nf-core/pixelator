@@ -210,28 +210,28 @@
             ],
             {
                 "PIXELATOR_AGGREGATE": {
-                    "pixelator": "0.33.0.post1.dev9+g548a4eea2.d20261214"
+                    "pixelator": "0.33.0.post1.dev9+g1ee7f41f8.d20261217"
                 },
                 "PIXELATOR_ANALYSIS": {
-                    "pixelator": "0.33.0.post1.dev9+g548a4eea2.d20261214"
+                    "pixelator": "0.33.0.post1.dev9+g1ee7f41f8.d20261217"
                 },
                 "PIXELATOR_DENOISE": {
-                    "pixelator": "0.33.0.post1.dev9+g548a4eea2.d20261214"
+                    "pixelator": "0.33.0.post1.dev9+g1ee7f41f8.d20261217"
                 },
                 "PIXELATOR_EDGELIST": {
-                    "pixelator": "0.33.0.post1.dev9+g548a4eea2.d20261214"
+                    "pixelator": "0.33.0.post1.dev9+g1ee7f41f8.d20261217"
                 },
                 "PIXELATOR_GRAPH": {
-                    "pixelator": "0.33.0.post1.dev9+g548a4eea2.d20261214"
+                    "pixelator": "0.33.0.post1.dev9+g1ee7f41f8.d20261217"
                 },
                 "PIXELATOR_GRAPH_COLLAPSE": {
-                    "pixelator": "0.33.0.post1.dev9+g548a4eea2.d20261214"
+                    "pixelator": "0.33.0.post1.dev9+g1ee7f41f8.d20261217"
                 },
                 "PIXELATOR_LIST_OPTIONS": {
-                    "pixelator": "0.33.0.post1.dev9+g548a4eea2.d20261214"
+                    "pixelator": "0.33.0.post1.dev9+g1ee7f41f8.d20261217"
                 },
                 "PIXELATOR_SAMPLE_CALLING": {
-                    "pixelator": "0.33.0.post1.dev9+g548a4eea2.d20261214"
+                    "pixelator": "0.33.0.post1.dev9+g1ee7f41f8.d20261217"
                 },
                 "Workflow": {
                     "nf-core/pixelator": "v7.2.0dev"
@@ -249,28 +249,28 @@
             44,
             {
                 "PIXELATOR_AGGREGATE": {
-                    "pixelator": "0.33.0.post1.dev9+g548a4eea2.d20261214"
+                    "pixelator": "0.33.0.post1.dev9+g1ee7f41f8.d20261217"
                 },
                 "PIXELATOR_ANALYSIS": {
-                    "pixelator": "0.33.0.post1.dev9+g548a4eea2.d20261214"
+                    "pixelator": "0.33.0.post1.dev9+g1ee7f41f8.d20261217"
                 },
                 "PIXELATOR_DENOISE": {
-                    "pixelator": "0.33.0.post1.dev9+g548a4eea2.d20261214"
+                    "pixelator": "0.33.0.post1.dev9+g1ee7f41f8.d20261217"
                 },
                 "PIXELATOR_EDGELIST": {
-                    "pixelator": "0.33.0.post1.dev9+g548a4eea2.d20261214"
+                    "pixelator": "0.33.0.post1.dev9+g1ee7f41f8.d20261217"
                 },
                 "PIXELATOR_GRAPH": {
-                    "pixelator": "0.33.0.post1.dev9+g548a4eea2.d20261214"
+                    "pixelator": "0.33.0.post1.dev9+g1ee7f41f8.d20261217"
                 },
                 "PIXELATOR_GRAPH_COLLAPSE": {
-                    "pixelator": "0.33.0.post1.dev9+g548a4eea2.d20261214"
+                    "pixelator": "0.33.0.post1.dev9+g1ee7f41f8.d20261217"
                 },
                 "PIXELATOR_LIST_OPTIONS": {
-                    "pixelator": "0.33.0.post1.dev9+g548a4eea2.d20261214"
+                    "pixelator": "0.33.0.post1.dev9+g1ee7f41f8.d20261217"
                 },
                 "PIXELATOR_SAMPLE_CALLING": {
-                    "pixelator": "0.33.0.post1.dev9+g548a4eea2.d20261214"
+                    "pixelator": "0.33.0.post1.dev9+g1ee7f41f8.d20261217"
                 },
                 "Workflow": {
                     "nf-core/pixelator": "v7.2.0dev"

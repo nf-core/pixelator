@@ -2,12 +2,13 @@ process PIXELATOR_EDGELIST {
     tag "${meta.id}"
     label 'process_medium'
 
-    // TODO: Temporary pin to the pixelator PR #587 image (graph-collapse --distance-metric/--distance-threshold).
-    // Switch back to the released pixelator version once it is out, and revert the pixelator
-    // version in tests/*.nf.test.snap. https://github.com/PixelgenTechnologies/pixelator/pull/587
+    // TODO: Temporary pin to a pixelator dev build (dev @ 1ee7f41), which has graph-collapse
+    // --distance-metric/--distance-threshold (PixelgenTechnologies/pixelator#587). Switch back to
+    // the released pixelator version once it is out, and update the pixelator version in the
+    // nf-test snapshots (tests/*.nf.test.snap, modules/local/pixelator/*/tests/*.snap).
     container "${params.pixelator_container?:workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container
-        ? 'ghcr.io/pixelgentechnologies/pixelator:sha-548a4ee'
-        : 'ghcr.io/pixelgentechnologies/pixelator:sha-548a4ee'}"
+        ? 'ghcr.io/pixelgentechnologies/pixelator:sha-1ee7f41'
+        : 'ghcr.io/pixelgentechnologies/pixelator:sha-1ee7f41'}"
 
     input:
     tuple val(meta), path(reads, arity: '1..*'), path(panel_file)
