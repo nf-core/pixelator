@@ -44,7 +44,7 @@
                             "panel": "proxiome-v2-immuno-155-prerelease",
                             "technology": "proxiome-v2-edgelist"
                         },
-                        "pool1.parquet:md5,6a0282d8e527f5628d446525972f93cf"
+                        "pool1.parquet:md5,ea4bf15d4a77faa1c4c5157428af1f89"
                     ]
                 ],
                 "report_json": [
@@ -67,10 +67,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-13T16:06:38.578825766",
+        "timestamp": "2026-12-18T12:28:15.045014",
         "meta": {
-            "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.6"
         }
     },
     "PNA aggregate - stub": {
@@ -180,7 +180,7 @@
                             "panel": "proxiome-v2-immuno-155-prerelease",
                             "technology": "proxiome-v2-edgelist"
                         },
-                        "pool1.parquet:md5,90a04b91ed9f8538385ffad855f8b953"
+                        "pool1.parquet:md5,049b51048f03da7cac8b1cfc7267b82a"
                     ]
                 ],
                 "report_json": [
@@ -203,10 +203,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-13T16:06:50.258150663",
+        "timestamp": "2026-12-18T12:28:27.284019",
         "meta": {
-            "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nf-test": "0.9.4",
+            "nextflow": "26.04.6"
         }
     }
 }
