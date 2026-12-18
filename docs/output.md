@@ -103,7 +103,10 @@ the [pixelator documentation](https://software.pixelgen.com/pixelator/outputs/px
 This step uses the `pixelator single-cell-pna graph-collapse` command. It collapses likely UMI sequencing errors
 in each component of the graph. Since a UMI read error is unlikely to recur, an erroneous UMI typically shows up as a
 leaf node in the graph. Each such node is renamed to the nearest node of the same role whose UMI is within a given
-Hamming distance, and the corrected graph is saved as a new PXL file.
+distance, and the corrected graph is saved as a new PXL file. The distance is the Levenshtein (edit) distance by
+default, so insertions and deletions are corrected as well as substitutions. Set
+`--pna_graph_collapse_distance_metric hamming` to count substitutions only, and `--pna_graph_collapse_distance_threshold`
+to change the maximum distance (default 2).
 
 This step can be skipped with `--skip_graph_collapse`.
 

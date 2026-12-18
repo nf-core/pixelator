@@ -2,9 +2,13 @@ process PIXELATOR_SAMPLE_CALLING {
     tag "${meta.id}"
     label 'process_high'
 
+    // TODO: Temporary pin to a pixelator dev build (dev @ 1ee7f41), which has graph-collapse
+    // --distance-metric/--distance-threshold (PixelgenTechnologies/pixelator#587). Switch back to
+    // the released pixelator version once it is out, and update the pixelator version in the
+    // nf-test snapshots (tests/*.nf.test.snap, modules/local/pixelator/*/tests/*.snap).
     container "${params.pixelator_container?:workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container
-        ? 'ghcr.io/pixelgentechnologies/pixelator:0.33.0'
-        : 'ghcr.io/pixelgentechnologies/pixelator:0.33.0'}"
+        ? 'ghcr.io/pixelgentechnologies/pixelator:sha-1ee7f41'
+        : 'ghcr.io/pixelgentechnologies/pixelator:sha-1ee7f41'}"
 
     input:
     tuple val(meta), path(data), path(samplesheet)
